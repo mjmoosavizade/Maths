@@ -3,6 +3,7 @@
 #include "examples/BasicDerivative.h"
 #include "examples/ProductRule.h"
 #include "core/Expression.h"
+#include "core/ExpressionParser.h"
 
 using namespace MathLib;
 
@@ -52,6 +53,19 @@ int main() {
     std::cout << "At x = π/4:" << std::endl;
     std::cout << "  g(x) = " << trig_expr->evaluate(trig_x) << std::endl;
     std::cout << "  g'(x) = " << trig_derivative->evaluate(trig_x) << std::endl;
+    std::cout << std::endl;
+    
+    // ExpressionParser demo
+    std::cout << "=== ExpressionParser Demo ===" << std::endl;
+    std::string exprStr = "sin(x^2) + 2*x - 5";
+    std::cout << "Parsing: " << exprStr << std::endl;
+    auto parsed = ExpressionParser::parse(exprStr);
+    std::cout << "Parsed Expression: " << parsed->toString() << std::endl;
+    auto parsed_deriv = parsed->derivative()->simplify();
+    std::cout << "Parsed Derivative: " << parsed_deriv->toString() << std::endl;
+    std::cout << "At x = 2:" << std::endl;
+    std::cout << "  f(x) = " << parsed->evaluate(2.0) << std::endl;
+    std::cout << "  f'(x) = " << parsed_deriv->evaluate(2.0) << std::endl;
     std::cout << std::endl;
     
     std::cout << "Demo completed successfully!" << std::endl;
